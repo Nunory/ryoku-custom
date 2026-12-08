@@ -1,0 +1,8 @@
+singleton ThemeBackend 1.0 ThemeBackend.qml
+singleton Config 1.0 Config.qml
+singleton I18n 1.0 I18n.qml
+singleton Caching 1.0 Caching.qml
+singleton Scaler 1.0 Scaler.qml
+Input 1.0 Input.qml
+Switch 1.0 Switch.qml
+GlassFill 1.0 GlassFill.qml

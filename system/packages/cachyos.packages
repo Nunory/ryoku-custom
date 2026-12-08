@@ -1,0 +1,92 @@
+# CachyOS layer. Installed by pacstrap on every CachyOS target, on top of
+# base.packages, so Ryoku retains the CachyOS kernel, tools, tuning, and identity.
+# One package per line; '#' and blank lines are ignored. The base.packages names
+# this layer replaces are in cachyos.replaces.
+#
+# These live in the CachyOS repositories (written into the target's pacman.conf
+# by installation/backend/lib/cachyos.sh). The offline ISO bakes them into the
+# [offline] file:// repo so the whole set installs with no network
+# (installation/iso/build.sh, offline-repo.sh).
+
+# CachyOS-optimized kernel (sched-ext / BORE) + its headers for DKMS, and the
+# CachyOS LTS kernel as the fallback, the pair CachyOS installs. The bootloader
+# boots linux-cachyos by default (installation/backend/lib/bootloader.sh).
+linux-cachyos
+linux-cachyos-headers
+linux-cachyos-lts
+linux-cachyos-lts-headers
+
+# Trust + mirror packages so the installed system updates from CachyOS. Installed
+# here so `pacman-key --populate cachyos` can trust the repo offline (no keyserver
+# round-trip), and the mirrorlists exist for the [cachyos*] Include lines.
+cachyos-keyring
+cachyos-mirrorlist
+cachyos-v3-mirrorlist
+cachyos-v4-mirrorlist
+# ranks both the Arch and the CachyOS mirrorlists (cachyos-rate-mirrors).
+cachyos-rate-mirrors
+
+# The AUR helper, from [cachyos] in place of the AUR's yay-bin (cachyos.replaces).
+yay
+
+# zlib-ng's drop-in builds, which CachyOS marks as replacing zlib and lib32-zlib.
+# A dependency resolves by name, so without these the install gets plain zlib and
+# the first -Syu asks the user to swap it; named here, they satisfy every zlib
+# dependency and that prompt never comes.
+zlib-ng-compat
+lib32-zlib-ng-compat
+
+# CachyOS's pacman hooks and its hardware detection tool (chwd), which the rest
+# of the CachyOS tooling expects to find on a CachyOS box.
+cachyos-hooks
+chwd
+
+# Vanilla CachyOS identity and desktop tools. Shelly's Flatpak support is a
+# separately packaged backend; without it the Flatpak pages are visible but
+# every Flatpak operation fails. cachyos-hello stays available from the launcher,
+# but its first-login autostart is suppressed by cachyos.sh.
+lsb-release
+shelly
+shelly-flatpak-backend
+cachyos-hello
+
+# The CachyOS performance layer: sysctl, udev, modprobe, and systemd tuning that
+# makes the desktop (Hyprland) and games run the CachyOS way. It also brings
+# zram swap (zram-generator), which is why this edition's installer defaults to
+# no swap partition, as CachyOS's does.
+cachyos-settings
+
+# CachyOS's own kernel manager and package installer apps, and the snapshot GUI
+# CachyOS installs alongside limine-snapper-sync.
+cachyos-kernel-manager
+cachyos-packageinstaller
+btrfs-assistant
+
+# Auto-nice daemon + CachyOS's ruleset: reprioritizes processes so the compositor
+# and foreground apps stay responsive under load.
+ananicy-cpp
+cachyos-ananicy-rules
+
+# sched-ext userspace schedulers (needs the CachyOS kernel). cachyos-settings
+# selects and starts one; this ships the scheduler binaries it runs.
+scx-scheds
+
+# The installer's Gaming question keeps or drops both packages through the
+# cachyos-gaming component. CachyOS's gaming meta pulls Proton-CachyOS SLR,
+# Wine-CachyOS, umu-launcher, winetricks, protontricks, and their runtimes.
+# SLR is the Steam Linux Runtime build that Steam can discover; the old virtual
+# proton-cachyos name has multiple providers and cannot resolve unattended.
+steam
+cachyos-gaming-meta
+
+# Deliberate differences from vanilla CachyOS:
+# shelly-flatpak-backend: Ryoku enables Shelly's Flatpak pages; vanilla leaves
+# the split backend optional.
+# cachyos-fish-config and cachyos-zsh-config: Ryoku owns shell configuration.
+# cachyos-wallpapers and CachyOS Plymouth themes: Ryoku owns system branding.
+# cachyos-snapper-support: Ryoku owns Snapper and limine-snapper-sync.
+# cachy-update: ryoku update owns system updates.
+# octopi: Shelly replaced it upstream.
+# paru: Ryoku already ships yay.
+# ufw: its default policy would block LocalSend and local services.
+# chwd --autoconfigure: Ryoku's driver scripts own GPU driver selection.

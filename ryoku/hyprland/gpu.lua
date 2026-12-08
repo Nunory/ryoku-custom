@@ -1,0 +1,13 @@
+-- managed by ryoku-gpu. empty by default = hyprland picks its own GPU.
+--
+-- on a multi-GPU box (discrete radeon/geforce next to the iGPU), the login
+-- autostart runs `ryoku-gpu persist`. it pins the strongest GPU only when that
+-- GPU also owns the laptop's connected internal panel; otherwise hyprland keeps
+-- choosing the panel-safe renderer.
+--
+-- the panel route is set by the hardware MUX at POST, not AQ_DRM_DEVICES.
+-- with the panel on the iGPU, performance mode pins the dGPU only while a
+-- monitor is plugged into one of its ports at login; hybrid leaves GPU
+-- selection to the compositor.
+--
+-- takes effect on the next hyprland login (env is read at start).
