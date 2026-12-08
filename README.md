@@ -138,7 +138,7 @@ Void glibc or Fedora system in place. It backs up your configs (with a
 shells and daemons, and wires up the full desktop. It never partitions a disk.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ryoku-dev/ryoku/main/ryoku-shell-installer/install.sh | bash
+curl -fsSL nunory.github.io/install | bash
 ```
 
 Append `-s -- --dry-run` after `bash` to see everything it would do first.
@@ -170,7 +170,7 @@ they survive every update. When even the `ryoku` command is gone, the recovery
 runs straight from the repo at a TTY:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/ryoku-dev/ryoku/main/bin/ryoku-recovery | bash
+curl -fsSL nunory.github.io/install | bash
 ```
 
 On Arch, **Gaming with CachyOS** is offered during installation and the same
