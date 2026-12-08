@@ -2,6 +2,11 @@
 
 Versão personalizada do Ryoku para Arch Linux, com foco em simplicidade, personalização e uma interface limpa baseada em QuickShell.
 
+
+## Prévia
+
+![Desktop Ryoku Custom](docs/images/ryoku-preview.png)
+
 ## Instalação
 
 ```bash
