@@ -22,6 +22,7 @@ import "modules/visualizer"
 import "modules/bar"
 import "modules/sidebar"
 import "modules/dock"
+import "modules/dock/ii" as NativeClock
 import "modules/launcher"
 import "modules/overview"
 import "modules/clipboard"
@@ -695,6 +696,7 @@ ShellRoot {
         StageEditor.StageEditorHost {}
     }
 
+    property var independentClockHost: NativeClock.GlobalStates.clockAppHost
     // The ii host publishes actions and mounts its auxiliary surfaces only for
     // the selected, enabled design. Other docks do not instantiate the port.
     LazyLoader {

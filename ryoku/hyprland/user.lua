@@ -18,3 +18,7 @@
 -- hl.bind("SUPER + SHIFT + T", hl.dsp.exec_cmd("kitty"))
 -- hl.window_rule({ name = "float-mpv", match = { class = "mpv" }, float = true })
 -- hl.config({ general = { border_size = 3 } })
+
+-- WIN + M: Temporizador nativo do Ryoku
+hl.unbind("SUPER + M")
+hl.bind("SUPER + M", hl.dsp.exec_cmd("qs -c shell ipc call clock openTab timer"))
